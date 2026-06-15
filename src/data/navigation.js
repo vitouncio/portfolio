@@ -1,6 +1,7 @@
 export const navItems = [
-  { label: "SOBRE", href: "#about" },
-  { label: "STACK", href: "#stack" },
-  { label: "PROJETOS", href: "#projects" },
-  { label: "CONTATO", href: "#contact" },
+  { label: "Início", href: "#top", active: true },
+  { label: "Sobre", href: "#about" },
+  { label: "Stack", href: "#stack" },
+  { label: "Projetos", href: "#projects" },
+  { label: "Contato", href: "#contact" },
 ]

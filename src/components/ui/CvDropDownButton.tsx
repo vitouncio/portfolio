@@ -1,6 +1,16 @@
 import { useState } from "react"
 import { Download } from "lucide-react"
 
+import cvPt from "@/assets/cv/pt_cv_Vitor_Pereira.pdf?url"
+import cvEn from "@/assets/cv/en_cv_Vitor_Pereira.pdf?url"
+import cvLinkedin from "@/assets/cv/cv-linkedin.pdf?url"
+
+const CV_OPTIONS = [
+  { label: "PT", href: cvPt },
+  { label: "EN", href: cvEn },
+  { label: "LinkedIn", href: cvLinkedin },
+]
+
 export function CvDropdownButton() {
   const [open, setOpen] = useState(false)
 
@@ -11,35 +21,27 @@ export function CvDropdownButton() {
       onMouseLeave={() => setOpen(false)}
     >
       <button
-        className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-6 py-3 font-semibold text-white transition hover:bg-white/10"
+        className="liquid-glass inline-flex cursor-pointer items-center gap-2 rounded-full px-6 py-3 text-sm text-foreground transition-transform duration-300 hover:scale-[1.03]"
         type="button"
+        aria-haspopup="true"
+        aria-expanded={open}
+        onClick={() => setOpen((prev) => !prev)}
       >
         Baixar CV
-        <Download className="ml-2 h-5 w-5" />
+        <Download className="h-4 w-4" />
       </button>
       {open && (
-        <div className="absolute left-0 top-full z-20 mt-2 w-40 rounded-xl border border-white/10 bg-black/90 py-2 shadow-lg">
-          <a
-            href="/assets/cv/pt_cv_Vitor_Pereira.pdf"
-            download
-            className="block px-4 py-2 text-sm text-white hover:bg-white/10"
-          >
-            PT
-          </a>
-          <a
-            href="/assets/cv/en_cv_Vitor_Pereira.pdf"
-            download
-            className="block px-4 py-2 text-sm text-white hover:bg-white/10"
-          >
-            EN
-          </a>
-          <a
-            href="/assets/cv/cv-linkedin.pdf"
-           download
-            className="block px-4 py-2 text-sm text-white hover:bg-white/10"
-          >
-            Linkedin
-          </a>
+        <div className="liquid-glass absolute left-1/2 top-full z-20 mt-2 w-40 -translate-x-1/2 rounded-2xl py-2">
+          {CV_OPTIONS.map((cv) => (
+            <a
+              key={cv.label}
+              href={cv.href}
+              download
+              className="block px-4 py-2 text-sm text-foreground/80 transition-colors hover:text-foreground"
+            >
+              {cv.label}
+            </a>
+          ))}
         </div>
       )}
     </div>

@@ -1,55 +1,50 @@
-import { ArrowUpRight, Download } from "lucide-react"
 import { CvDropdownButton } from "@/components/ui/CvDropdownButton"
-
-import { LightRays } from "@/components/ui/LightRays"
-import { RippleButton } from "@/components/ui/RippleButton"
-import { TextAnimate } from "@/components/ui/TextAnimate"
 
 export const HeroSection = ({ capabilities }) => {
   return (
     <section
       id="hero"
-      className="mt-10 relative isolate overflow-hidden rounded-[2.5rem] border border-white/10 bg-white/10 px-6 pb-16 pt-20 shadow-[0_40px_120px_-60px_rgba(15,15,35,0.6)] backdrop-blur-xl md:px-12"
+      className="relative z-10 flex min-h-[calc(100vh-5.5rem)] flex-col items-center justify-center px-6 pb-28 pt-16 text-center"
     >
-      <LightRays className="-z-10" count={9} speed={16} blur={48} length="85vh" />
+      <p className="animate-fade-rise text-xs uppercase tracking-[0.45em] text-muted-foreground">
+        Vitor Pereira · Desenvolvedor Full Stack
+      </p>
 
-      <div className="mx-auto flex max-w-3xl flex-col items-center gap-10 text-center">
-        <TextAnimate
-          as="h1"
-          animation="blurInUp"
-          className="text-balance text-4xl font-semibold leading-tight text-foreground md:text-5xl"
+      <h1
+        className="animate-fade-rise mt-8 max-w-5xl text-5xl font-normal leading-[0.95] tracking-[-2.46px] text-foreground sm:text-7xl md:text-8xl"
+        style={{ fontFamily: "'Instrument Serif', serif" }}
+      >
+        Onde <em className="not-italic text-muted-foreground">ideias</em> ganham
+        vida <em className="not-italic text-muted-foreground">em código.</em>
+      </h1>
+
+      <p className="animate-fade-rise-delay mt-8 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+        Minha abordagem mistura pesquisa profunda, prototipagem rápida e estética
+        precisa para revelar experiências digitais que parecem inevitáveis.
+      </p>
+
+      <div className="animate-fade-rise-delay-2 mt-12 flex flex-col items-center justify-center gap-4 sm:flex-row">
+        <a
+          href="#projects"
+          className="liquid-glass cursor-pointer rounded-full px-14 py-5 text-base text-foreground transition-transform duration-300 hover:scale-[1.03]"
         >
-          Olá, eu sou Vitor Pereira. Desenvolvedor Full Stack apaixonado por criar soluções digitais inovadoras.
-        </TextAnimate>
-        <TextAnimate
-          as="p"
-          animation="fadeIn"
-          by="line"
-          className="text-balance text-base text-muted-foreground md:text-lg"
-        >
-          Minha abordagem mistura pesquisa profunda, prototipagem rápida e estética precisa para revelar experiências que parecem inevitáveis.
-        </TextAnimate>
-        <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
-          <RippleButton
-            className="flex items-center gap-2 rounded-full border-transparent bg-primary px-7 py-3 text-sm font-medium text-primary-foreground shadow-lg shadow-primary/20 transition hover:shadow-primary/40"
-            rippleColor="rgba(10,10,20,0.35)"
-          >
-            Ver projetos <ArrowUpRight className="size-4" />
-          </RippleButton>
-          <CvDropdownButton />
+          Ver projetos
+        </a>
+        <CvDropdownButton />
+      </div>
+
+      {capabilities?.length > 0 && (
+        <div className="animate-fade-rise-delay-2 mt-14 flex flex-wrap justify-center gap-3">
+          {capabilities.map((capability) => (
+            <span
+              key={capability}
+              className="liquid-glass rounded-full px-5 py-2 text-[11px] font-medium uppercase tracking-[0.3em] text-foreground/75"
+            >
+              {capability}
+            </span>
+          ))}
         </div>
-      </div>
-
-      <div className="mx-auto mt-14 flex flex-wrap justify-center gap-3">
-        {capabilities.map((capability) => (
-          <span
-            key={capability}
-            className="rounded-full border border-white/15 bg-black/30 px-5 py-2 text-[11px] font-medium uppercase tracking-[0.3em] text-foreground/75 shadow-[0_10px_40px_-30px_rgba(255,255,255,0.9)]"
-          >
-            {capability}
-          </span>
-        ))}
-      </div>
+      )}
     </section>
   )
 }

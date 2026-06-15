@@ -53,11 +53,11 @@ export const featuredProjects = [
 ]
 
 export const capabilities = [
-  "REST API engineering",
-  "Technical leadership",
-  "Product-focused UI/UX",
-  "Advanced front-end builds",
-  "Scalable back-end design",
+  "APIs REST",
+  "Front-end avançado",
+  "Back-end escalável",
+  "UI/UX de produto",
+  "Automação orientada a dados",
 ]
 
 export const aboutHighlights = [
@@ -79,10 +79,10 @@ export const aboutHighlights = [
 ]
 
 export const stackItems = [
-  { label: "React 19", emphasis: "Front-end" },
+  { label: "React", emphasis: "Front-end" },
   { label: "Next.js", emphasis: "Experiência" },
   { label: "Node", emphasis: "Back-end" },
-  { label: "Tailwind 4", emphasis: "Design System" },
+  { label: "Tailwind", emphasis: "Design System" },
   { label: "PostgreSQL & MySQL", emphasis: "Dados" },
   { label: "AWS", emphasis: "Infra" },
 ]

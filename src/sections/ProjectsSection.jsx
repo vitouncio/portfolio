@@ -5,17 +5,20 @@ import { ProjectCard } from "@/components/ui/ProjectCard"
 
 export const ProjectsSection = ({ projects }) => {
   return (
-    <section id="projects" className="space-y-10">
+    <section id="projects" className="scroll-mt-28 space-y-10">
       <div className="max-w-3xl">
+        <p className="text-xs uppercase tracking-[0.45em] text-muted-foreground">
+          Projetos
+        </p>
         <TextAnimate
           as="h2"
           animation="slideUp"
-          className="text-3xl font-semibold text-foreground md:text-4xl"
+          className="font-display mt-4 text-4xl font-normal leading-[1.05] tracking-[-1px] text-foreground md:text-6xl"
         >
-          Projetos em Destaque
+          Selecionados a dedo.
         </TextAnimate>
-        <p className="mt-4 text-base text-muted-foreground md:text-lg">
-          Seleção de projetos recentes liderados do briefing à entrega, sempre equilibrando estratégia, narrativa e tecnologia emergente.
+        <p className="mt-6 text-base text-muted-foreground md:text-lg">
+          Projetos recentes liderados do briefing à entrega, equilibrando estratégia, narrativa e tecnologia.
         </p>
       </div>
 
